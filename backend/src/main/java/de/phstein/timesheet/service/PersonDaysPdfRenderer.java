@@ -38,8 +38,8 @@ public class PersonDaysPdfRenderer {
     PdfFontService pdfFontService;
 
     public void render(Document document, TimesheetMonthDTO monthDTO, ProjectConfig projectConfig) throws Exception {
-        Font fontRegular = pdfFontService.getRegularFont(11f);
-        Font fontBold = pdfFontService.getBoldFont(11f);
+        Font fontRegular = pdfFontService.getRegularFont(10f);
+        Font fontBold = pdfFontService.getBoldFont(10f);
 
         // Header / Title: "Leistungsschein <Monat> <Jahr>" in 11pt Bold
         String monthName = Month.of(monthDTO.getMonth()).getDisplayName(TextStyle.FULL, Locale.GERMAN);
@@ -124,6 +124,7 @@ public class PersonDaysPdfRenderer {
         // Table Footer 1: Task column sums
         PdfPCell sumLabelCell = new PdfPCell(new Phrase("Summe", fontBold));
         sumLabelCell.setPadding(4f);
+        sumLabelCell.setPaddingBottom(7f);
         sumLabelCell.setBorderColor(GRID_COLOR);
         sumLabelCell.setHorizontalAlignment(Element.ALIGN_LEFT);
         sumLabelCell.setBackgroundColor(HEADER_BG_COLOR);
@@ -133,6 +134,7 @@ public class PersonDaysPdfRenderer {
             Double sum = taskSums.get(task);
             PdfPCell taskSumCell = new PdfPCell(new Phrase(sum != null && sum > 0.0 ? formatPt(sum) : "", fontBold));
             taskSumCell.setPadding(4f);
+            taskSumCell.setPaddingBottom(7f);
             taskSumCell.setBorderColor(GRID_COLOR);
             taskSumCell.setHorizontalAlignment(Element.ALIGN_CENTER);
             taskSumCell.setBackgroundColor(HEADER_BG_COLOR);
@@ -141,12 +143,14 @@ public class PersonDaysPdfRenderer {
 
         PdfPCell emptyNotesCell = new PdfPCell(new Phrase("", fontRegular));
         emptyNotesCell.setPadding(4f);
+        emptyNotesCell.setPaddingBottom(7f);
         emptyNotesCell.setBorderColor(GRID_COLOR);
         emptyNotesCell.setBackgroundColor(HEADER_BG_COLOR);
         table.addCell(emptyNotesCell);
 
         PdfPCell emptyLocCell = new PdfPCell(new Phrase("", fontRegular));
         emptyLocCell.setPadding(4f);
+        emptyLocCell.setPaddingBottom(7f);
         emptyLocCell.setBorderColor(GRID_COLOR);
         emptyLocCell.setBackgroundColor(HEADER_BG_COLOR);
         table.addCell(emptyLocCell);
@@ -154,6 +158,7 @@ public class PersonDaysPdfRenderer {
         // Table Footer 2: Total PT row
         PdfPCell totalPtLabelCell = new PdfPCell(new Phrase("Gesamtzahl PT", fontBold));
         totalPtLabelCell.setPadding(4f);
+        totalPtLabelCell.setPaddingBottom(7f);
         totalPtLabelCell.setColspan(2);
         totalPtLabelCell.setBorderColor(GRID_COLOR);
         totalPtLabelCell.setHorizontalAlignment(Element.ALIGN_LEFT);
@@ -162,6 +167,7 @@ public class PersonDaysPdfRenderer {
 
         PdfPCell totalPtValCell = new PdfPCell(new Phrase(formatPt(totalPtSum), fontBold));
         totalPtValCell.setPadding(4f);
+        totalPtValCell.setPaddingBottom(7f);
         totalPtValCell.setColspan(totalCols - 2);
         totalPtValCell.setBorderColor(GRID_COLOR);
         totalPtValCell.setHorizontalAlignment(Element.ALIGN_LEFT);
@@ -181,6 +187,7 @@ public class PersonDaysPdfRenderer {
     private PdfPCell createHeaderCell(String text, Font font, int alignment) {
         PdfPCell cell = new PdfPCell(new Phrase(text, font));
         cell.setPadding(4f);
+        cell.setPaddingBottom(7f);
         cell.setHorizontalAlignment(alignment);
         cell.setBorderColor(GRID_COLOR);
         cell.setBackgroundColor(HEADER_BG_COLOR);
@@ -190,6 +197,7 @@ public class PersonDaysPdfRenderer {
     private PdfPCell createBodyCell(String text, Font font, int alignment) {
         PdfPCell cell = new PdfPCell(new Phrase(text, font));
         cell.setPadding(4f);
+        cell.setPaddingBottom(7f);
         cell.setHorizontalAlignment(alignment);
         cell.setBorderColor(GRID_COLOR);
         return cell;
@@ -198,6 +206,8 @@ public class PersonDaysPdfRenderer {
     private PdfPCell createNotesCell(List<String> items, Font font) {
         PdfPCell cell = new PdfPCell();
         cell.setPadding(4f);
+        cell.setPaddingTop(2f);
+        cell.setPaddingBottom(7f);
         cell.setBorderColor(GRID_COLOR);
         if (items == null || items.isEmpty()) {
             return cell;
